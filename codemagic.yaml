@@ -1,0 +1,39 @@
+workflows:
+  ios-workflow:
+    name: NOIZY Admin iOS IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: store.noizycheat.admin
+      vars:
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install dependencies
+        script: |
+          corepack enable
+          corepack prepare pnpm@10.18.0 --activate
+          pnpm install --frozen-lockfile
+      - name: Build web app
+        script: |
+          pnpm build:static
+          cp -R dist/public/. dist/
+      - name: Sync Capacitor iOS
+        script: |
+          pnpm exec cap sync ios
+      - name: Configure iOS signing
+        script: |
+          xcode-project use-profiles --workspace "$XCODE_WORKSPACE"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
