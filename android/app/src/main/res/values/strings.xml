@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NOIZY ADMIN</string>
+    <string name="title_activity_main">NOIZY ADMIN</string>
+    <string name="package_name">store.noizycheat.admin</string>
+    <string name="custom_url_scheme">store.noizycheat.admin</string>
+</resources>

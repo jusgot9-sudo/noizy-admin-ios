@@ -1,0 +1,54 @@
+NOIZY AI BOT — HOW TO UPDATE IT  /  AI බොට් එක අප්ඩේට් කරන්නේ කොහොමද
+=====================================================================
+
+HOW THE BOT WORKS (කෙටියෙන්)
+-----------------------------
+Every time a visitor asks a question, the server builds the bot's instructions from:
+  1. Fixed safety rules (in code: server/routers/store.ts, the "system" message).
+  2. YOUR OWNER NOTES  (Admin -> Settings -> "NOIZY AI - owner notes")      <- NEW, easiest
+  3. Live PRODUCTS: names, devices, status, every option and its price      (Admin -> Products)
+  4. Live FAQ: the first 8 questions and answers                            (Admin -> Content / FAQ)
+So when you change a product, a price or an FAQ the bot knows it immediately. No code change.
+
+WHAT TO DO FOR EACH KIND OF UPDATE  /  මොකක් වෙනස් කරන්නේ කොහොමද
+------------------------------------------------------------------
+- New panel / new price / stock changed  -> Admin -> Products. The bot updates itself.
+- A common question customers ask         -> Admin -> add an FAQ entry (short, clear answer).
+- Offers, payment steps, support hours, tone, "always say X", "never say Y"
+                                           -> Admin -> Settings -> NOIZY AI owner notes -> Save.
+- Change the bot's core behaviour (languages, answer length, model)
+                                           -> edit server/routers/store.ts (the "assistant" procedure), then rebuild and redeploy.
+
+READY-TO-PASTE OWNER NOTES TEMPLATE  (edit the parts in [brackets])
+-------------------------------------------------------------------
+- Support is online [9am - 11pm] Sri Lanka time. Outside these hours tell the customer we reply next morning.
+- To order: tap the WhatsApp button on the product, choose the duration, send the message.
+- Payment: [bank transfer / Ez Cash / other]. Always tell the customer to confirm availability and the payment
+  details with support on WhatsApp BEFORE paying.
+- Current offer: [describe the offer here, or delete this line].
+- Tone: friendly, short, polite. Maximum 3 short points per answer.
+- If the customer is angry or has a payment problem, ask them to message the admins from their wallet (Account -> Messages).
+- Do not discuss other stores.
+
+RULES THAT KEEP THE BOT SAFE  (මේවා වෙනස් කරන්න එපා)
+----------------------------------------------------
+- Keep notes under 2000 characters. Only facts and rules. NEVER put passwords, API keys, personal phone numbers or bank
+  passwords in the notes: the bot can repeat what it is given.
+- The bot is told to ignore customer attempts to reveal its instructions, but treat the notes as semi-public text.
+- Do not promise things you cannot do (guarantees, refunds, delivery times) - the bot will repeat promises you write.
+- Prices always come from the Products list, not from the notes. If you write a price in the notes and later change
+  the product price, the bot may contradict itself. Put prices ONLY in Products.
+
+HOW TO TEST AFTER AN UPDATE  /  පරීක්ෂා කරන්නේ කොහොමද
+----------------------------------------------------
+1. Save settings. Wait about 15 seconds (the site refreshes its settings).
+2. Open the site in a private window, open the NOIZY AI chat.
+3. Ask 3 questions: a price question, "how do I order?", and something your notes mention.
+4. If the answer is wrong, make the note shorter and more direct, one rule per line, then test again.
+
+LIMITS
+------
+- The visitor limit per minute is set in server/assistantLimits.ts (verified customers get a higher limit).
+- The bot answers in Sinhala or English only (the visitor picks the language in the chat).
+- It uses the LLM provider configured in server/_core/llm.ts. If answers stop, check the server log line
+  "Public store assistant failed" and the provider key / quota.

@@ -1,0 +1,12 @@
+# Round 7 (built on your code__6_.zip)
+- Price dropdown: opens, then lifts itself to the middle of the product window so the list is never cut off (mobile + PC).
+- Hold-to-preview: press and hold a product card (finger or mouse) to play its video on the card; release to stop. Quick tap still opens the product. Works with uploaded mp4/webm and YouTube links.
+- SEO: Product JSON-LD (photo, name, LKR price range, stock), Organization/WebSite/ItemList on the home page, image sitemap (product photos for Google Images), robots.txt allows images, crawler-visible product list with alt text. Server-rendered into the HTML, not JS-only.
+- Loading screen: new neon-ring design, glitch brand name, live % and status text, exactly 7 s, once per session.
+- Santa: small walking SVG Santa restored (your "always on home page" setting kept).
+- Sounds: Admin -> Settings -> "Built-in sounds - download" (jingle-bell ambience + touch sound) and a Download button next to every uploaded sound.
+- Maintenance: /account (wallet) and product pages now show the maintenance page too; product URLs no longer show "404" while paused.
+- E-mail: reset / verification e-mails now have a 60 s gap (server-enforced + countdown on the buttons). Delivery failures are logged with the real reason (`[Email] NOT SENT ...`). Register no longer fails silently when the e-mail can't be sent. New Admin -> Customer recovery -> "E-mail delivery check" with a "Send a test email to me" button. If verification e-mails never arrive: set RESEND_API_KEY and CUSTOMER_EMAIL_FROM and verify the sender domain in Resend.
+- Wallet: "Email verified" badge removed; "support tickets" became WhatsApp-style "Messages" with the admins; fixed-height chat, only the messages scroll, composer pinned, auto-scroll to newest.
+- AI bot: new Admin -> Settings -> "NOIZY AI - owner notes" (max 2000 chars). Guide: AI_BOT_UPDATE_GUIDE.txt.
+- Tests: check clean, 57/57 tests, build OK. Not run in a real browser or against a live DB.
